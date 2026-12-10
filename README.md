@@ -1,121 +1,89 @@
 <div align="center">
 
-<img src="./matrix-hero.svg" width="100%" alt="Iman Muqri — Frontend Developer"/>
+<a href="https://github.com/ImnMuqri/ImnMuqri/issues/new?title=aquarium%3A+add+my+fish&body=Just+press+Submit.+Your+GitHub+name+hatches+into+a+fish+within+a+minute."><img src="./aquarium.svg" width="100%" alt="An animated aquarium where every fish is spelt from a visitor's GitHub name"/></a>
 
-<a href="https://www.linkedin.com/in/imnmuqri">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&pause=900&duration=3200&color=047857&center=true&vCenter=true&width=780&height=46&lines=Wake+up...+you're+on+my+profile;Frontend+developer+bending+the+DOM+instead+of+spoons;Vue+%2B+TypeScript+by+day%2C+Flutter+by+night;Currently+decrypting+React+and+ASP.NET" alt="Iman Muqri"/>
-</a>
+<a href="https://github.com/ImnMuqri/ImnMuqri/issues/new?title=aquarium%3A+add+my+fish&body=Just+press+Submit.+Your+GitHub+name+hatches+into+a+fish+within+a+minute."><img src="https://img.shields.io/badge/%2B_drop_your_fish_in-0b5ea8?style=for-the-badge" alt="Drop your fish in"/></a>
+<a href="https://github.com/ImnMuqri/ImnMuqri/issues/new?title=aquarium%3A+feed&body=Just+press+Submit.+Flakes+drop+within+a+minute."><img src="https://img.shields.io/badge/feed_them-073d75?style=for-the-badge" alt="Feed them"/></a>
 
-<a href="mailto:imanmukri555@gmail.com"><img src="https://img.shields.io/badge/email-F0FDF4?style=for-the-badge&logo=gmail&logoColor=047857"/></a>
-<a href="https://www.linkedin.com/in/imnmuqri"><img src="https://img.shields.io/badge/linkedin-F0FDF4?style=for-the-badge&logo=linkedin&logoColor=0A66C2"/></a>
-<img src="https://komarev.com/ghpvc/?username=ImnMuqri&style=for-the-badge&color=A7F3D0&label=VISITORS"/>
-
-<br/><br/>
-<img src="./matrix-divider.svg" width="100%" alt=""/>
+<sub>Leave your GitHub name and it hatches as a fish spelt from your own letters. The gold one is me.</sub>
 
 </div>
-
-## ░▒▓ `whoami`
-
-<div align="center">
-
-<img src="./matrix-whoami.svg" width="660" alt="Iman Muqri — frontend developer, Vue and TypeScript, learning React and ASP.NET"/>
-
-</div>
-
-<div align="center">
-<img src="./matrix-divider.svg" width="100%" alt=""/>
-</div>
-
-## ░▒▓ `ps aux` — what's running
-
-| PID | PROCESS | LOAD | STATE |
-|:---:|:---|:---|:---:|
-| `001` | **frontend development** — the part users actually touch | `██████████` | 🟢 running |
-| `002` | **modern web technologies** — chasing what shipped last week | `████████░░` | 🟢 running |
-| `003` | **new frameworks & libraries** — opening every door | `███████░░░` | 🟢 running |
-| `004` | **responsive, dynamic apps** — one layout, every screen | `█████████░` | 🟢 running |
-
-<div align="center">
-<img src="./matrix-divider.svg" width="100%" alt=""/>
-</div>
-
-## ░▒▓ `cat stack.json`
-
-<div align="center">
-
-**FRONTEND**
-
-![Vue.js](https://img.shields.io/badge/Vue.js-F0FDF4?style=for-the-badge&logo=vuedotjs&logoColor=41B883) ![Vuetify](https://img.shields.io/badge/Vuetify-F0FDF4?style=for-the-badge&logo=vuetify&logoColor=1867C0) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-F0FDF4?style=for-the-badge&logo=tailwindcss&logoColor=06B6D4) ![TypeScript](https://img.shields.io/badge/TypeScript-F0FDF4?style=for-the-badge&logo=typescript&logoColor=3178C6) ![Flutter](https://img.shields.io/badge/Flutter-F0FDF4?style=for-the-badge&logo=flutter&logoColor=02569B)
-
-**BACKEND**
-
-![Node.js](https://img.shields.io/badge/Node.js-F0FDF4?style=for-the-badge&logo=nodedotjs&logoColor=339933) ![ASP.NET](https://img.shields.io/badge/ASP.NET-F0FDF4?style=for-the-badge&logo=dotnet&logoColor=512BD4)
-
-**DATABASES**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-F0FDF4?style=for-the-badge&logo=postgresql&logoColor=4169E1) ![MongoDB](https://img.shields.io/badge/MongoDB-F0FDF4?style=for-the-badge&logo=mongodb&logoColor=47A248)
-
-**SHIPPING**
-
-![Vercel](https://img.shields.io/badge/Vercel-F0FDF4?style=for-the-badge&logo=vercel&logoColor=0F172A) ![Git](https://img.shields.io/badge/Git-F0FDF4?style=for-the-badge&logo=git&logoColor=F05032)
-
-<br/>
-<img src="./matrix-divider.svg" width="100%" alt=""/>
-
-</div>
-
-## ░▒▓ `./contact`
-
-<div align="center">
-
-<img src="./matrix-contact.svg" width="700" alt="Email imanmukri555@gmail.com · LinkedIn /in/imnmuqri · open to collaborate"/>
-
-<a href="mailto:imanmukri555@gmail.com"><img src="https://img.shields.io/badge/imanmukri555@gmail.com-F0FDF4?style=for-the-badge&logo=gmail&logoColor=047857"/></a>
-<a href="https://www.linkedin.com/in/imnmuqri"><img src="https://img.shields.io/badge/Iman_Muqri-F0FDF4?style=for-the-badge&logo=linkedin&logoColor=0A66C2"/></a>
-
-<br/><br/>
-<img src="./matrix-divider.svg" width="100%" alt=""/>
-
-</div>
-
-## ░▒▓ `htop` — the numbers
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ImnMuqri&layout=compact&langs_count=8&hide_border=true&bg_color=F7FEFB&title_color=047857&text_color=1B4332&icon_color=10B981&border_color=A7F3D0" height="165" alt=""/>
-<img src="https://github-readme-stats.vercel.app/api/?username=ImnMuqri&show_icons=true&rank_icon=github&hide_border=true&bg_color=F7FEFB&title_color=047857&text_color=1B4332&icon_color=10B981&border_color=A7F3D0" height="165" alt=""/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ImnMuqri&bg_color=F7FEFB&color=022C22&line=059669&point=047857&area_color=A7F3D0&title_color=047857&area=true&hide_border=false&custom_title=commit%20rain" width="98%" alt=""/>
-
-<br/>
-<img src="./matrix-divider.svg" width="100%" alt=""/>
-
-</div>
-
-<details>
-<summary><b>░▒▓ decrypt — the source of this profile</b></summary>
 
 <br/>
 
-The rain up top is not a GIF and not an image service. It's a hand-written animated SVG in
-`matrix-hero.svg` — CSS keyframes living inside the file itself, which GitHub happily renders.
+# Iman Muqri
 
-It also runs the Matrix backwards. The original is glowing phosphor on black, where the leading
-character is the **brightest** point. Light mode can't do that, so the rain here behaves like
-**ink bleeding down paper** — the leading character is the **darkest**, and the trail fades
-*upward* into white. Same physics, opposite medium.
+`MALAYSIA · UTC+8 · OPEN FOR PROJECTS`
 
-Free to borrow. Swap the name in the hero, keep the rain.
+I run **[Bsyx](https://bsyx.my)**, a one-person software house. I design, build and ship web and mobile products end to end, and I keep a few of my own swimming too.
 
-```
-There is no spoon.
-There is only npm run dev.
-```
+<a href="https://bsyx.my"><img src="https://img.shields.io/badge/work_with_bsyx-047857?style=for-the-badge" alt="Work with Bsyx"/></a>
+<a href="mailto:imnmuqri@gmail.com"><img src="https://img.shields.io/badge/imnmuqri@gmail.com-F0FDF4?style=for-the-badge&logo=gmail&logoColor=047857" alt="Email"/></a>
+<a href="https://www.linkedin.com/in/imnmuqri"><img src="https://img.shields.io/badge/linkedin-F0FDF4?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn"/></a>
 
-</details>
+## Things I ship
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Invokita
+`🟢 LIVE`
+
+Invoicing made for Malaysian businesses.
+
+[invokita.my](https://invokita.my)
+
+</td>
+<td width="50%" valign="top">
+
+### Curios
+`🟠 BUILDING`
+
+An AI link-in-bio, made for Malaysia.
+
+[github.com/ImnMuqri/curios](https://github.com/ImnMuqri/curios)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Sinary
+`🟠 BUILDING`
+
+AI growth platform for small businesses.
+
+In the lab.
+
+</td>
+<td width="50%" valign="top">
+
+### Bsyx
+`🟢 LIVE`
+
+My software house. Web and mobile, built to order.
+
+[bsyx.my](https://bsyx.my)
+
+</td>
+</tr>
+</table>
+
+## Built with
+
+`React` · `Next.js` · `Vue` · `TypeScript` · `Tailwind` · `Flutter` · `Node` · `Fastify` · `ASP.NET` · `PostgreSQL` · `MySQL` · `MongoDB` · `Vercel` · `Railway` · `Cloudflare`
+
+## How your fish gets in
+
+1. **Knock.** Tap *Drop your fish in*. A GitHub issue opens with everything filled in, so just press Submit.
+2. **Hatch.** A bot turns your GitHub name into a fish, replies to you and closes the issue.
+3. **Swim.** Within a minute you're in the tank. Come back and find yourself.
+
+Feeding works the same way: tap *Feed them*, press Submit, and flakes rain down for the day.
+
+<br/>
 
 <div align="center">
-<br/>
-<sub>built in light mode, because the real red pill is a white background at 2am</sub>
+<sub>Got an idea that needs building? Say hi above. Please don't tap on the glass.</sub>
 </div>

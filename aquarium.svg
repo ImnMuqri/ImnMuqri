@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" role="img" aria-label="An aquarium with 1 fish, each spelt from a visitor's GitHub name">
+<title>Iman's aquarium: 1 fish</title>
+<style>
+text{font-family:'Trebuchet MS','Segoe UI',Verdana,'DejaVu Sans',sans-serif;font-weight:700;dominant-baseline:central}
+.swim{animation-timing-function:linear;animation-iteration-count:infinite}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.first{animation:first 20s step-end infinite}
+.second{opacity:0;animation:second 20s step-end infinite}
+.wag{transform-box:fill-box;transform-origin:center;animation:wag .4s ease-in-out infinite alternate}
+.rise{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.5;animation:rise 7s ease-in infinite}
+.sink{animation:sink 9s linear infinite}
+.sway{transform-box:fill-box;transform-origin:bottom center;animation:sway 4s ease-in-out infinite}
+.ray{opacity:.06;animation:ray 6s ease-in-out infinite}
+.surface{animation:surf 3s linear infinite}
+.zzz{animation:zzz 2.6s ease-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes first{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes second{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes wag{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-4px,-392px);opacity:0}}
+@keyframes sink{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(-4px,362px);opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes ray{0%,100%{opacity:.04}50%{opacity:.12}}
+@keyframes surf{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes zzz{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(10px,-36px);opacity:0}}
+@keyframes p0{0%{transform:translate(394.7px,92px);animation-timing-function:ease-in-out}50%{transform:translate(664px,92px);animation-timing-function:ease-in-out}100%{transform:translate(394.7px,92px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.second{opacity:0}}
+</style>
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#4cc3f0"/><stop offset=".3" stop-color="#1d8fd6"/><stop offset=".65" stop-color="#0b5ea8"/><stop offset="1" stop-color="#073d75"/>
+</linearGradient>
+<clipPath id="tank"><rect width="840" height="440" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#tank)">
+<rect width="840" height="440" fill="url(#water)"/>
+<rect class="ray" x="90" y="-60" width="40" height="500" fill="#ffffff" transform="skewX(-14)" style="animation-delay:0s"/><rect class="ray" x="280" y="-60" width="70" height="500" fill="#ffffff" transform="skewX(-14)" style="animation-delay:-1.5s"/><rect class="ray" x="470" y="-60" width="40" height="500" fill="#ffffff" transform="skewX(-14)" style="animation-delay:-3s"/><rect class="ray" x="660" y="-60" width="70" height="500" fill="#ffffff" transform="skewX(-14)" style="animation-delay:-4.5s"/>
+<path class="surface" d="M-20 10 Q 10 0 40 10 Q 70 0 100 10 Q 130 0 160 10 Q 190 0 220 10 Q 250 0 280 10 Q 310 0 340 10 Q 370 0 400 10 Q 430 0 460 10 Q 490 0 520 10 Q 550 0 580 10 Q 610 0 640 10 Q 670 0 700 10 Q 730 0 760 10 Q 790 0 820 10 Q 850 0 880 10 Q 910 0 940 10 V 0 H -20 Z" fill="rgba(255,255,255,.35)"/>
+
+<path d="M0 392 C 120 374 240 404 400 388 C 560 372 680 402 840 384 V 440 H 0 Z" fill="#f2dfa8"/>
+<path d="M0 414 C 160 402 300 424 440 412 C 600 400 720 422 840 410 V 440 H 0 Z" fill="#e6cf8f"/>
+<rect class="sway" x="40" y="256" width="11" height="150" rx="5.5" fill="#16a34a" style="animation-delay:0s"/><rect class="sway" x="60" y="296" width="11" height="110" rx="5.5" fill="#15803d" style="animation-delay:-1.2s"/><rect class="sway" x="770" y="236" width="11" height="170" rx="5.5" fill="#16a34a" style="animation-delay:-0.6s"/><rect class="sway" x="794" y="306" width="11" height="100" rx="5.5" fill="#15803d" style="animation-delay:-2s"/>
+<path d="M650 408 V 378 M650 382 L 633 362 M650 378 L 667 358 M633 362 V 350 M667 358 L 677 352" stroke="#fb7185" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path transform="translate(330 398)" d="M16 0 L20 11 L32 11 L22 18 L26 30 L16 23 L6 30 L10 18 L0 11 L12 11 Z" fill="#fb923c"/>
+<circle class="rise" cx="91" cy="392" r="5.4" style="animation-duration:8.8s;animation-delay:0s"/><circle class="rise" cx="720" cy="392" r="5.5" style="animation-duration:8.5s;animation-delay:-0.9s"/><circle class="rise" cx="340" cy="392" r="5.6" style="animation-duration:8.5s;animation-delay:-1.8s"/><circle class="rise" cx="399" cy="392" r="4.2" style="animation-duration:5s;animation-delay:-2.7s"/><circle class="rise" cx="63" cy="392" r="6.2" style="animation-duration:7.6s;animation-delay:-3.6s"/><circle class="rise" cx="124" cy="392" r="2.9" style="animation-duration:5.6s;animation-delay:-4.5s"/><circle class="rise" cx="540" cy="392" r="4.5" style="animation-duration:6.9s;animation-delay:-5.4s"/><circle class="rise" cx="446" cy="392" r="4.4" style="animation-duration:9s;animation-delay:-6.3s"/><circle class="rise" cx="709" cy="392" r="2.7" style="animation-duration:7.5s;animation-delay:-7.2s"/><circle class="rise" cx="253" cy="392" r="4.3" style="animation-duration:6.5s;animation-delay:-8.1s"/><circle class="rise" cx="54" cy="392" r="3.7" style="animation-duration:7.5s;animation-delay:-9s"/><circle class="rise" cx="494" cy="392" r="6.4" style="animation-duration:6.4s;animation-delay:-9.9s"/>
+<g class="swim" style="animation-name:p0;animation-duration:20.2s;animation-delay:-11.6s"><g class="bob" style="animation-delay:-1.4s"><g class="first" style="animation-duration:20.2s;animation-delay:-11.6s"><text x="18.5" y="0" font-size="33" fill="#f59e0b" text-anchor="end" class="wag">&gt;</text><text x="17.5" y="0" fill="#fcd34d"><tspan font-size="19">i</tspan><tspan font-size="23">m</tspan><tspan font-size="26">n</tspan><tspan font-size="27">m</tspan><tspan font-size="27">u</tspan><tspan font-size="25">q</tspan><tspan font-size="22">r</tspan><tspan font-size="18">i</tspan><tspan font-size="21" fill="#ffffff">0</tspan><tspan font-size="21">&gt;</tspan></text><text x="62.5" y="-16.1" font-size="18" fill="#f59e0b">^</text></g><g class="second" style="animation-duration:20.2s;animation-delay:-11.6s"><text x="128.2" y="0" fill="#fcd34d" text-anchor="end"><tspan font-size="21">&lt;</tspan><tspan font-size="21" fill="#ffffff">0</tspan><tspan font-size="18">i</tspan><tspan font-size="22">m</tspan><tspan font-size="25">n</tspan><tspan font-size="27">m</tspan><tspan font-size="27">u</tspan><tspan font-size="26">q</tspan><tspan font-size="23">r</tspan><tspan font-size="19">i</tspan></text><text x="127.2" y="0" font-size="33" fill="#f59e0b" class="wag">&lt;</text><text x="71.7" y="-16.1" font-size="18" fill="#f59e0b">^</text></g></g></g>
+<rect x="14" y="14" width="179" height="26" rx="13" fill="rgba(7,61,117,.75)"/>
+<text x="26" y="27" font-size="12" fill="#f0f9ff" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600">1 fish · fed 0× today</text>
+</g>
+<rect x="1.5" y="1.5" width="837" height="437" rx="21" fill="none" stroke="#0c4a6e" stroke-width="3"/>
+</svg>

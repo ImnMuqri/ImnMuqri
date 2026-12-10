@@ -1,0 +1,60 @@
+name: Aquarium
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '5 16 * * *' # 00:05 in Malaysia, resets "fed today"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aquarium
+  cancel-in-progress: false
+
+jobs:
+  tank:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'aquarium:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Handle the visitor
+        if: github.event_name == 'issues'
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: node aquarium/handle.mjs
+
+      - name: Draw the tank
+        run: node aquarium/generate.mjs
+
+      - name: Commit
+        env:
+          MESSAGE: ${{ github.event_name == 'issues' && format('aquarium: visitor update (#{0})', github.event.issue.number) || 'aquarium: daily refresh' }}
+        run: |
+          git config user.name "aquarium-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aquarium.svg aquarium/state.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "$MESSAGE"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Reply and close the issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$(cat "$RUNNER_TEMP/reply.md")"
