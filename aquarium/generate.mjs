@@ -97,6 +97,8 @@ const owner = state.owner.toLowerCase();
 const visitors = state.fish.slice(-MAX_VISITORS);
 const feedsToday = state.feeds.filter((f) => now - Date.parse(f.at) < DAY).length;
 const sleeper = visitors.length >= 3 ? visitors[0].login : null;
+// New routes each time the tank is redrawn (a visitor, a feed, or the nightly refresh).
+const routeKey = `${new Date(now).toISOString().slice(0, 13)}|${state.fish.length}|${state.feeds.length}`;
 
 const keyframes = [];
 const fishSvg = [];
@@ -123,27 +125,62 @@ all.forEach((f, i) => {
     return;
   }
 
-  const minX = 14, maxX = W - 14 - fw;
-  const span = Math.max(60, Math.min(maxX - minX, 160 + rand() * 420));
-  const start = minX + rand() * Math.max(0, maxX - minX - span);
-  const goRight = rand() > 0.5;
-  const xa = r1(goRight ? start : start + span);
-  const xb = r1(goRight ? start + span : start);
-  const y = f.isOwner ? 92 : Math.round(80 + ((i * 47 + (seed % 37)) % 270));
-  const dur = r1(8 + span / 22);
-  const delay = r1(-rand() * dur);
-  const k = `p${i}`;
-  keyframes.push(
-    `@keyframes ${k}{0%{transform:translate(${xa}px,${y}px);animation-timing-function:ease-in-out}` +
-    `50%{transform:translate(${xb}px,${y}px);animation-timing-function:ease-in-out}100%{transform:translate(${xa}px,${y}px)}}`
-  );
+  // A wandering route: random waypoints around the tank, looping back to the start.
+  // Re-rolled whenever the tank is redrawn, so the fish never settle into one path.
+  const route = rng(hash(`${name}|${routeKey}`));
+  const minX = 14, maxX = Math.max(minX + 80, W - 14 - fw);
+  const minY = 74, maxY = SAND - 40;
+  const speed = 26 + route() * 22; // px per second
+  const legs = 5 + Math.floor(route() * 4);
+  const pts = [{ x: minX + route() * (maxX - minX), y: minY + route() * (maxY - minY) }];
+  for (let k = 1; k < legs; k++) {
+    const prev = pts[k - 1];
+    let x;
+    do { x = minX + route() * (maxX - minX); } while (Math.abs(x - prev.x) < 90);
+    const y = Math.min(maxY, Math.max(minY, prev.y + (route() - 0.5) * 180));
+    pts.push({ x, y });
+  }
+  // Make sure the swim home is a real swim too, not a backwards shuffle.
+  const first = pts[0], last = pts[pts.length - 1];
+  if (Math.abs(last.x - first.x) < 90) last.x = first.x + (first.x < (minX + maxX) / 2 ? 140 : -140);
+
+  // Each leg: swim to the next point, sometimes hover there for a moment.
+  const steps = []; // { x, y, t, right }
+  let t = 0, facingRight = pts[1].x > pts[0].x;
+  steps.push({ ...pts[0], t: 0, right: facingRight });
+  for (let k = 1; k <= pts.length; k++) {
+    const from = pts[k - 1], to = pts[k % pts.length];
+    facingRight = to.x > from.x;
+    t += Math.hypot(to.x - from.x, to.y - from.y) / speed;
+    steps.push({ ...to, t, right: facingRight, arrive: true });
+    if (k < pts.length && route() < 0.35) {
+      t += 0.8 + route() * 1.8;
+      steps.push({ ...to, t, right: facingRight });
+    }
+  }
+  const total = t;
+  const pct = (v) => r1((v / total) * 1000) / 10;
+  const move = steps.map((st) =>
+    `${pct(st.t)}%{transform:translate(${r1(st.x)}px,${r1(st.y)}px);animation-timing-function:ease-in-out}`
+  ).join('');
+  // Facing flips the instant a new leg starts and holds through a hover.
+  const facings = [];
+  let current = steps[1].x > steps[0].x;
+  for (let k = 0; k < steps.length; k++) {
+    const next = steps[k + 1];
+    if (next && next.x !== steps[k].x) current = next.x > steps[k].x;
+    facings.push(current);
+  }
+  const face = (wantRight) => steps.map((st, k) => `${pct(st.t)}%{opacity:${facings[k] === wantRight ? 1 : 0}}`).join('');
+  keyframes.push(`@keyframes m${i}{${move}}`, `@keyframes r${i}{${face(true)}}`, `@keyframes l${i}{${face(false)}}`);
+
+  const dur = r1(total);
+  const delay = r1(-route() * total);
   const timing = `animation-duration:${dur}s;animation-delay:${delay}s`;
-  const rightCls = goRight ? 'first' : 'second';
-  const leftCls = goRight ? 'second' : 'first';
   fishSvg.push(
-    `<g class="swim" style="animation-name:${k};${timing}"><g class="bob" style="animation-delay:${bobDelay}s">` +
-    `<g class="${rightCls}" style="${timing}">${right.svg}</g>` +
-    `<g class="${leftCls}" style="${timing}">${left.svg}</g>` +
+    `<g class="swim" style="animation-name:m${i};${timing}"><g class="bob" style="animation-delay:${bobDelay}s">` +
+    `<g class="face" style="animation-name:r${i};${timing}">${right.svg}</g>` +
+    `<g class="face alt" style="animation-name:l${i};${timing}">${left.svg}</g>` +
     `</g></g>`
   );
 });
@@ -175,8 +212,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 text{font-family:${FONT};font-weight:700;dominant-baseline:central}
 .swim{animation-timing-function:linear;animation-iteration-count:infinite}
 .bob{animation:bob 2.6s ease-in-out infinite}
-.first{animation:first 20s step-end infinite}
-.second{opacity:0;animation:second 20s step-end infinite}
+.face{animation-timing-function:step-end;animation-iteration-count:infinite}
+.alt{opacity:0}
 .wag{transform-box:fill-box;transform-origin:center;animation:wag .4s ease-in-out infinite alternate}
 .rise{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.5;animation:rise 7s ease-in infinite}
 .sink{animation:sink 9s linear infinite}
@@ -185,8 +222,6 @@ text{font-family:${FONT};font-weight:700;dominant-baseline:central}
 .surface{animation:surf 3s linear infinite}
 .zzz{animation:zzz 2.6s ease-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes first{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
-@keyframes second{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 @keyframes wag{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(-4px,-${SAND}px);opacity:0}}
 @keyframes sink{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate(-4px,${SAND - 30}px);opacity:0}}
@@ -195,7 +230,7 @@ text{font-family:${FONT};font-weight:700;dominant-baseline:central}
 @keyframes surf{from{transform:translateX(0)}to{transform:translateX(-60px)}}
 @keyframes zzz{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(10px,-36px);opacity:0}}
 ${keyframes.join('\n')}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.second{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>
 <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
